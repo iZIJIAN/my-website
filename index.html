@@ -1,10 +1,14 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="星光呼唤">
-<title>星光呼唤</title>
+
+<meta name="description" content="星光呼唤是一款提供来电闪光提醒与便捷控制功能的 Android 应用。">
+<meta name="theme-color" content="#edf4ff">
+
+<title>星光呼唤 - 官方网站</title>
 
 <style>
 * {
@@ -13,8 +17,7 @@
 
 body {
     margin: 0;
-    /* 减小了顶部的 padding，让页面整体上提 */
-    padding: 20px 16px;
+    padding: 24px 16px;
     min-height: 100vh;
     background: linear-gradient(135deg, #e8f0ff, #f8faff);
     font-family: "Microsoft YaHei", sans-serif;
@@ -23,79 +26,108 @@ body {
 
 .container {
     max-width: 520px;
-    /* 减小了 margin-top，让卡片往上靠 */
-    margin: 20px auto;
-    padding: 30px 24px;
-    background: white;
-    border-radius: 20px;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    margin: 10px auto;
+}
+
+/* 顶部品牌 */
+
+.header {
     text-align: center;
+    padding: 20px 10px 28px;
+}
+
+.brand {
+    color: #2866d6;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
 }
 
 .logo {
-    width: 96px;
-    height: 96px;
+    width: 100px;
+    height: 100px;
     object-fit: contain;
-    border-radius: 22px;
-    margin-bottom: 12px;
+    border-radius: 23px;
+    margin-bottom: 16px;
 }
 
 h1 {
-    margin: 0 0 8px;
+    margin: 0;
     color: #2866d6;
-    font-size: 27px;
+    font-size: 30px;
 }
 
-.version {
-    margin: 24px 0;
-    padding: 22px;
-    /* 稍微加深了背景色，让版本卡片更清晰 */
-    background: #eaf1ff;
-    border-radius: 14px;
+.subtitle {
+    margin-top: 12px;
+    color: #7a879c;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* 通用卡片 */
+
+.card {
+    background: #fff;
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 5px 22px rgba(45, 85, 150, 0.05);
+}
+
+.section-title {
+    margin: 0 0 18px;
+    font-size: 19px;
+    color: #33415c;
+    text-align: left;
+}
+
+.section-desc {
+    color: #8490a2;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: -8px 0 18px;
+}
+
+/* 应用介绍 */
+
+.intro {
+    color: #667085;
+    font-size: 14px;
+    line-height: 2;
+    text-align: left;
+    margin: 0;
+}
+
+/* 下载区域 */
+
+.download-card {
+    text-align: center;
 }
 
 .version-label {
-    color: #77849b;
+    color: #8490a2;
     font-size: 14px;
 }
 
-.version strong {
-    display: block;
-    margin-top: 9px;
-    font-size: 30px;
+.version {
+    margin-top: 8px;
     color: #2866d6;
-}
-
-.content {
-    padding: 20px;
-    background: #fafbfe;
-    border-radius: 14px;
-    text-align: left;
-    line-height: 1.9;
-}
-
-.content-title {
+    font-size: 34px;
     font-weight: bold;
-    color: #33415c;
-}
-
-#updateContent {
-    margin-bottom: 0;
-    white-space: pre-line;
-    color: #667085;
 }
 
 .download {
     display: block;
-    margin-top: 26px;
-    padding: 16px;
+    margin-top: 22px;
+    padding: 17px;
     background: #2866d6;
     color: white;
     text-decoration: none;
-    border-radius: 12px;
+    border-radius: 13px;
     font-size: 17px;
     font-weight: bold;
-    transition: background 0.2s;
+    transition: background 0.2s, transform 0.2s;
 }
 
 .download:hover {
@@ -106,9 +138,86 @@ h1 {
     transform: scale(0.98);
 }
 
-.status {
-    margin-top: 18px;
+.download-tip {
+    margin-top: 13px;
+    color: #9aa4b4;
+    font-size: 12px;
+}
+
+/* 功能列表 */
+
+.feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 15px 0;
+    border-bottom: 1px solid #f0f3f8;
+    text-align: left;
+}
+
+.feature:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.feature-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: #edf4ff;
+    color: #2866d6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+}
+
+.feature-info {
+    flex: 1;
+}
+
+.feature-name {
+    font-size: 15px;
+    font-weight: bold;
+    color: #34425b;
+    margin-bottom: 6px;
+}
+
+.feature-desc {
     font-size: 13px;
+    color: #8490a2;
+    line-height: 1.7;
+}
+
+/* 更新日志 */
+
+.update-box {
+    background: #f8faff;
+    border-radius: 12px;
+    padding: 17px;
+    text-align: left;
+}
+
+.update-title {
+    color: #34425b;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.update-content {
+    margin: 0;
+    color: #718096;
+    font-size: 14px;
+    line-height: 2;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.status {
+    margin-top: 15px;
+    font-size: 12px;
     color: #16a36a;
 }
 
@@ -116,12 +225,36 @@ h1 {
     color: #d33;
 }
 
+/* 底部 */
+
 .footer {
-    margin-top: 28px;
+    text-align: center;
+    padding: 18px 0 10px;
     color: #a0a8b5;
     font-size: 12px;
+    line-height: 2;
 }
 
+.footer-name {
+    color: #718096;
+    font-weight: bold;
+}
+
+/* 小屏幕适配 */
+
+@media (max-width: 380px) {
+    body {
+        padding: 16px 12px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+}
 </style>
 </head>
 
@@ -129,51 +262,180 @@ h1 {
 
 <div class="container">
 
-    <!-- 星光呼唤图标 -->
-    <img
-        class="logo"
-        src="app_icon.png"
-        alt="星光呼唤图标"
-        onerror="this.style.display='none'"
-    >
+    <!-- 顶部应用展示 -->
+    <header class="header">
 
-    <h1>星光呼唤</h1>
+        <div class="brand">APP OFFICIAL WEBSITE</div>
 
-    <div class="version">
-        <div class="version-label">最新版本</div>
-        <strong id="version">正在获取...</strong>
-    </div>
+        <img
+            class="logo"
+            src="app_icon.png"
+            alt="星光呼唤图标"
+            onerror="this.style.display='none'"
+        >
 
-    <div class="content">
-        <div class="content-title">更新内容</div>
-        <p id="updateContent">正在加载更新信息...</p>
-    </div>
+        <h1>星光呼唤</h1>
 
-    <a
-        id="download"
-        class="download"
-        href="#"
-        style="display:none"
-    >
-        下载最新版
-    </a>
+        <div class="subtitle">
+            让闪光提醒更简单，让日常使用更便捷
+        </div>
 
-    <div id="status" class="status">
-        正在连接更新服务器...
-    </div>
+    </header>
 
-    <!-- 底部版权信息（年份动态） -->
-    <div class="footer">
-        © <span id="year"></span> 鉴行鉴远 · 保留所有权利
-    </div>
+
+    <!-- 第一板块：关于星光呼唤 -->
+    <section class="card">
+
+        <h2 class="section-title">关于星光呼唤</h2>
+
+        <p class="intro">
+            星光呼唤是一款 Android 应用，
+            提供来电闪光提醒及便捷控制功能。
+            您可以根据自己的使用习惯调整闪光设置，
+            让日常使用更加方便。
+        </p>
+
+    </section>
+
+
+    <!-- 第二板块：下载应用 -->
+    <section class="card download-card">
+
+        <h2 class="section-title">下载应用</h2>
+
+        <div class="version-label">当前最新版本</div>
+
+        <div class="version" id="version">
+            正在获取...
+        </div>
+
+        <a
+            id="download"
+            class="download"
+            href="#"
+            style="display:none"
+        >
+            下载安卓版
+        </a>
+
+        <div class="download-tip">
+            Android 应用 · APK 安装包
+        </div>
+
+        <div id="status" class="status">
+            正在连接更新服务器...
+        </div>
+
+    </section>
+
+
+    <!-- 第三板块：功能亮点 -->
+    <section class="card">
+
+        <h2 class="section-title">功能亮点</h2>
+
+        <p class="section-desc">
+            简单实用，让常用操作更加方便。
+        </p>
+
+        <div class="feature">
+
+            <div class="feature-icon">✨︎</div>
+
+            <div class="feature-info">
+                <div class="feature-name">闪光频率设置</div>
+                <div class="feature-desc">
+                    可以根据个人喜好调整闪烁频率。
+                </div>
+            </div>
+
+        </div>
+
+        <div class="feature">
+
+            <div class="feature-icon">↔</div>
+
+            <div class="feature-info">
+                <div class="feature-name">摇一摇快速关闭</div>
+                <div class="feature-desc">
+                    闪烁期间摇动手机，可以快速关闭闪烁。
+                </div>
+            </div>
+
+        </div>
+
+        <div class="feature">
+
+            <div class="feature-icon">☰</div>
+
+            <div class="feature-info">
+                <div class="feature-name">桌面图标快捷设置</div>
+                <div class="feature-desc">
+                    长按桌面应用图标，快速进入相关设置。
+                </div>
+            </div>
+
+        </div>
+
+        <div class="feature">
+
+            <div class="feature-icon">◉</div>
+
+            <div class="feature-info">
+                <div class="feature-name">控制中心快捷磁贴</div>
+                <div class="feature-desc">
+                    通过手机控制中心的快捷磁贴，
+                    无需打开应用即可快速开启或关闭功能。
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 第四板块：版本更新 -->
+    <section class="card">
+
+        <h2 class="section-title">版本更新</h2>
+
+        <div class="update-box">
+
+            <div class="update-title" id="updateTitle">
+                最新版本更新内容
+            </div>
+
+            <p class="update-content" id="updateContent">
+                正在加载更新信息...
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- 底部版权 -->
+    <footer class="footer">
+
+        <div class="footer-name">星光呼唤</div>
+
+        <div>
+            © <span id="year"></span> 鉴行鉴远 · 保留所有权利
+        </div>
+
+    </footer>
 
 </div>
 
+
 <script>
 
-// 年份动态
-document.getElementById("year").textContent = new Date().getFullYear();
+// 自动显示年份
+document.getElementById("year").textContent =
+    new Date().getFullYear();
 
+
+// 读取版本信息
 async function loadVersion() {
 
     const status = document.getElementById("status");
@@ -190,21 +452,30 @@ async function loadVersion() {
 
         const data = await response.json();
 
+        // 检查必要信息
         if (!data.versionName || !data.apkUrl) {
             throw new Error("版本信息不完整");
         }
 
+        // 显示版本号
         document.getElementById("version").textContent =
             data.versionName;
 
+        // 显示更新标题
+        document.getElementById("updateTitle").textContent =
+            data.updateTitle || "版本更新内容";
+
+        // 显示更新内容
         document.getElementById("updateContent").textContent =
             data.updateContent || "暂无更新说明";
 
+        // 设置下载地址
         const download = document.getElementById("download");
 
         download.href = data.apkUrl;
         download.style.display = "block";
 
+        // 下载状态
         status.textContent = "版本信息获取成功";
         status.className = "status";
 
@@ -213,8 +484,11 @@ async function loadVersion() {
         document.getElementById("version").textContent =
             "暂不可用";
 
+        document.getElementById("updateTitle").textContent =
+            "暂时无法获取版本信息";
+
         document.getElementById("updateContent").textContent =
-            "暂时无法获取更新信息，请稍后重试。";
+            "请检查网络连接，稍后重新访问。";
 
         status.textContent =
             "连接失败：" + error.message;
@@ -225,6 +499,7 @@ async function loadVersion() {
 
 }
 
+// 启动
 loadVersion();
 
 </script>
