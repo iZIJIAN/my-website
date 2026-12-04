@@ -1,0 +1,11 @@
+{
+  "appName": "星光呼唤",
+  "versionCode": 336,
+  "versionName": "3.3.6",
+  "updateTitle": "星光呼唤新版本",
+  "updateContent": "1.优化应用体验\n2.修复已知问题",
+  "forceUpdate": false,
+  "apkUrl": "apk/app-release.apk",
+  "fileSize": 0,
+  "sha256": ""
+}

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="星光呼唤">
+<title>星光呼唤</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    /* 减小了顶部的 padding，让页面整体上提 */
+    padding: 20px 16px;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e8f0ff, #f8faff);
+    font-family: "Microsoft YaHei", sans-serif;
+    color: #26334a;
+}
+
+.container {
+    max-width: 520px;
+    /* 减小了 margin-top，让卡片往上靠 */
+    margin: 20px auto;
+    padding: 30px 24px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.logo {
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+    border-radius: 22px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    margin: 0 0 8px;
+    color: #2866d6;
+    font-size: 27px;
+}
+
+.version {
+    margin: 24px 0;
+    padding: 22px;
+    /* 稍微加深了背景色，让版本卡片更清晰 */
+    background: #eaf1ff;
+    border-radius: 14px;
+}
+
+.version-label {
+    color: #77849b;
+    font-size: 14px;
+}
+
+.version strong {
+    display: block;
+    margin-top: 9px;
+    font-size: 30px;
+    color: #2866d6;
+}
+
+.content {
+    padding: 20px;
+    background: #fafbfe;
+    border-radius: 14px;
+    text-align: left;
+    line-height: 1.9;
+}
+
+.content-title {
+    font-weight: bold;
+    color: #33415c;
+}
+
+#updateContent {
+    margin-bottom: 0;
+    white-space: pre-line;
+    color: #667085;
+}
+
+.download {
+    display: block;
+    margin-top: 26px;
+    padding: 16px;
+    background: #2866d6;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.download:hover {
+    background: #174da9;
+}
+
+.download:active {
+    transform: scale(0.98);
+}
+
+.status {
+    margin-top: 18px;
+    font-size: 13px;
+    color: #16a36a;
+}
+
+.error {
+    color: #d33;
+}
+
+.footer {
+    margin-top: 28px;
+    color: #a0a8b5;
+    font-size: 12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- 星光呼唤图标 -->
+    <img
+        class="logo"
+        src="app_icon.png"
+        alt="星光呼唤图标"
+        onerror="this.style.display='none'"
+    >
+
+    <h1>星光呼唤</h1>
+
+    <div class="version">
+        <div class="version-label">最新版本</div>
+        <strong id="version">正在获取...</strong>
+    </div>
+
+    <div class="content">
+        <div class="content-title">更新内容</div>
+        <p id="updateContent">正在加载更新信息...</p>
+    </div>
+
+    <a
+        id="download"
+        class="download"
+        href="#"
+        style="display:none"
+    >
+        下载最新版
+    </a>
+
+    <div id="status" class="status">
+        正在连接更新服务器...
+    </div>
+
+    <!-- 底部版权信息（年份动态） -->
+    <div class="footer">
+        © <span id="year"></span> 鉴行鉴远 · 保留所有权利
+    </div>
+
+</div>
+
+<script>
+
+// 年份动态
+document.getElementById("year").textContent = new Date().getFullYear();
+
+async function loadVersion() {
+
+    const status = document.getElementById("status");
+
+    try {
+
+        const response = await fetch(
+            "version.json?t=" + Date.now()
+        );
+
+        if (!response.ok) {
+            throw new Error("读取版本信息失败");
+        }
+
+        const data = await response.json();
+
+        if (!data.versionName || !data.apkUrl) {
+            throw new Error("版本信息不完整");
+        }
+
+        document.getElementById("version").textContent =
+            data.versionName;
+
+        document.getElementById("updateContent").textContent =
+            data.updateContent || "暂无更新说明";
+
+        const download = document.getElementById("download");
+
+        download.href = data.apkUrl;
+        download.style.display = "block";
+
+        status.textContent = "版本信息获取成功";
+        status.className = "status";
+
+    } catch (error) {
+
+        document.getElementById("version").textContent =
+            "暂不可用";
+
+        document.getElementById("updateContent").textContent =
+            "暂时无法获取更新信息，请稍后重试。";
+
+        status.textContent =
+            "连接失败：" + error.message;
+
+        status.className = "status error";
+
+    }
+
+}
+
+loadVersion();
+
+</script>
+
+</body>
+</html>
