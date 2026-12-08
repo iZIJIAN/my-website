@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -8,7 +7,7 @@
 <meta name="description" content="星光呼唤是一款提供来电闪光提醒与便捷控制功能的 Android 应用。">
 <meta name="theme-color" content="#edf4ff">
 
-<title>星光呼唤 - 官方网站</title>
+<title>星光呼唤官网</title>
 
 <style>
 * {
@@ -17,7 +16,7 @@
 
 body {
     margin: 0;
-    padding: 24px 16px;
+    padding: 12px 16px;
     min-height: 100vh;
     background: linear-gradient(135deg, #e8f0ff, #f8faff);
     font-family: "Microsoft YaHei", sans-serif;
@@ -26,14 +25,14 @@ body {
 
 .container {
     max-width: 520px;
-    margin: 10px auto;
+    margin: 0 auto;
 }
 
 /* 顶部品牌 */
 
 .header {
     text-align: center;
-    padding: 20px 10px 28px;
+    padding: 8px 10px 20px;
 }
 
 .brand {
@@ -41,7 +40,7 @@ body {
     font-size: 14px;
     font-weight: bold;
     letter-spacing: 2px;
-    margin-bottom: 24px;
+    margin-bottom: 16px;
 }
 
 .logo {
@@ -103,11 +102,6 @@ h1 {
 
 .download-card {
     text-align: center;
-}
-
-.version-label {
-    color: #8490a2;
-    font-size: 14px;
 }
 
 .version {
@@ -190,31 +184,6 @@ h1 {
     line-height: 1.7;
 }
 
-/* 更新日志 */
-
-.update-box {
-    background: #f8faff;
-    border-radius: 12px;
-    padding: 17px;
-    text-align: left;
-}
-
-.update-title {
-    color: #34425b;
-    font-size: 15px;
-    font-weight: bold;
-    margin-bottom: 10px;
-}
-
-.update-content {
-    margin: 0;
-    color: #718096;
-    font-size: 14px;
-    line-height: 2;
-    white-space: pre-line;
-    overflow-wrap: anywhere;
-}
-
 .status {
     margin-top: 15px;
     font-size: 12px;
@@ -244,7 +213,7 @@ h1 {
 
 @media (max-width: 380px) {
     body {
-        padding: 16px 12px;
+        padding: 10px 12px;
     }
 
     .card {
@@ -291,7 +260,7 @@ h1 {
         <p class="intro">
             星光呼唤是一款 Android 应用，
             提供来电闪光提醒及便捷控制功能。
-            您可以根据自己的使用习惯调整闪光设置，
+            您可以根据自己的使用习惯调整闪烁设置，
             让日常使用更加方便。
         </p>
 
@@ -300,10 +269,6 @@ h1 {
 
     <!-- 第二板块：下载应用 -->
     <section class="card download-card">
-
-        <h2 class="section-title">下载应用</h2>
-
-        <div class="version-label">当前最新版本</div>
 
         <div class="version" id="version">
             正在获取...
@@ -315,11 +280,11 @@ h1 {
             href="#"
             style="display:none"
         >
-            下载安卓版
+            下载Android应用
         </a>
 
-        <div class="download-tip">
-            Android 应用 · APK 安装包
+        <div class="download-tip" id="versionTip">
+            最新版本号：获取中...
         </div>
 
         <div id="status" class="status">
@@ -340,10 +305,10 @@ h1 {
 
         <div class="feature">
 
-            <div class="feature-icon">✨︎</div>
+            <div class="feature-icon">✨️</div>
 
             <div class="feature-info">
-                <div class="feature-name">闪光频率设置</div>
+                <div class="feature-name">闪烁频率设置</div>
                 <div class="feature-desc">
                     可以根据个人喜好调整闪烁频率。
                 </div>
@@ -388,26 +353,6 @@ h1 {
                     无需打开应用即可快速开启或关闭功能。
                 </div>
             </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- 第四板块：版本更新 -->
-    <section class="card">
-
-        <h2 class="section-title">版本更新</h2>
-
-        <div class="update-box">
-
-            <div class="update-title" id="updateTitle">
-                最新版本更新内容
-            </div>
-
-            <p class="update-content" id="updateContent">
-                正在加载更新信息...
-            </p>
 
         </div>
 
@@ -461,13 +406,9 @@ async function loadVersion() {
         document.getElementById("version").textContent =
             data.versionName;
 
-        // 显示更新标题
-        document.getElementById("updateTitle").textContent =
-            data.updateTitle || "版本更新内容";
-
-        // 显示更新内容
-        document.getElementById("updateContent").textContent =
-            data.updateContent || "暂无更新说明";
+        // 显示最新版本号提示
+        document.getElementById("versionTip").textContent =
+            "最新版本号：" + data.versionName;
 
         // 设置下载地址
         const download = document.getElementById("download");
@@ -484,11 +425,8 @@ async function loadVersion() {
         document.getElementById("version").textContent =
             "暂不可用";
 
-        document.getElementById("updateTitle").textContent =
-            "暂时无法获取版本信息";
-
-        document.getElementById("updateContent").textContent =
-            "请检查网络连接，稍后重新访问。";
+        document.getElementById("versionTip").textContent =
+            "最新版本号：暂不可用";
 
         status.textContent =
             "连接失败：" + error.message;
