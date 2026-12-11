@@ -5,11 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <meta name="description" content="星光呼唤是一款提供来电闪光提醒与便捷控制功能的 Android 应用。">
-<meta name="theme-color" content="#edf4ff">
+<meta name="theme-color" content="#e8f0ff">
+
+<!-- ===== 分享卡片信息 ===== -->
+<meta property="og:title" content="星光呼唤官网">
+<meta property="og:description" content="来电闪光提醒，让重要电话不再错过。">
+<meta property="og:image" content="/app_icon.png">
+<meta property="og:type" content="website">
 
 <title>星光呼唤官网</title>
 
 <!-- ===== favicon / 收藏夹图标 ===== -->
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/app_icon.png">
 <link rel="shortcut icon" type="image/png" href="/app_icon.png">
 <link rel="apple-touch-icon" href="/app_icon.png">
@@ -54,6 +61,13 @@ body {
     object-fit: contain;
     border-radius: 23px;
     margin-bottom: 16px;
+}
+
+/* 图片加载失败时的同尺寸方块占位 */
+.logo-fallback {
+    display: inline-block;
+    vertical-align: middle;
+    background: #d6e4ff;
 }
 
 h1 {
@@ -138,10 +152,10 @@ h1 {
 
 /* 不可用状态（正在连接/连接失败共用） */
 .download.disabled {
-    background: #9aa4b4 !important; 
+    background: #9aa4b4 !important;
     cursor: not-allowed;
-    transform: none !important; 
-    pointer-events: none; 
+    transform: none !important;
+    pointer-events: none;
 }
 
 .download-tip {
@@ -177,11 +191,12 @@ h1 {
     align-items: center;
     justify-content: center;
     font-size: 21px;
-    line-height: 1; 
+    line-height: 1;
+    font-family: "Segoe UI Symbol", "Apple Color Emoji", sans-serif;
 }
 
 .feature:first-child .feature-icon {
-    transform: translateY(2px); 
+    transform: translateY(2px);
 }
 
 .feature-info {
@@ -240,6 +255,11 @@ h1 {
     h1 {
         font-size: 27px;
     }
+
+    .download {
+        padding: 15px;
+        font-size: 16px;
+    }
 }
 </style>
 </head>
@@ -253,12 +273,12 @@ h1 {
 
         <div class="brand">APP OFFICIAL WEBSITE</div>
 
-        <!-- 修改：logo 路径改为绝对路径 -->
+        <!-- logo：绝对路径 + 加载失败显示同尺寸方块 -->
         <img
             class="logo"
             src="/app_icon.png"
             alt="星光呼唤图标"
-            onerror="this.style.display='none'"
+            onerror="this.outerHTML='<div class=\'logo logo-fallback\' role=\'img\' aria-label=\'星光呼唤图标\'></div>'"
         >
 
         <h1>星光呼唤</h1>
@@ -288,11 +308,13 @@ h1 {
     <!-- 第二板块：下载应用 -->
     <section class="card download-card">
 
-        <!-- 去掉了 display:none，默认显示，并加上 disabled 类 -->
         <a
             id="download"
             class="download disabled"
             href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-disabled="true"
         >
             正在连接...
         </a>
@@ -378,7 +400,7 @@ h1 {
         <div class="footer-name">星光呼唤</div>
 
         <div>
-            © <span id="year"></span> 鉴行鉴远 · 保留所有权利
+            © <time id="year"></time> 鉴行鉴远 · 保留所有权利
         </div>
 
     </footer>
@@ -399,11 +421,21 @@ async function loadVersion() {
     const status = document.getElementById("status");
     const download = document.getElementById("download");
 
+    // 超时控制：8 秒
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+
     try {
 
         const response = await fetch(
-            "version.json?t=" + Date.now()
+            "version.json?t=" + Date.now(),
+            {
+                cache: "no-store",
+                signal: controller.signal
+            }
         );
+
+        clearTimeout(timer);
 
         if (!response.ok) {
             throw new Error("读取版本信息失败");
@@ -421,26 +453,33 @@ async function loadVersion() {
             "最新版本号：" + data.versionName;
 
         download.href = data.apkUrl;
-        download.textContent = "下载Android应用"; 
-        download.classList.remove("disabled"); // 移除灰色状态
+        download.textContent = "下载Android应用";
+        download.classList.remove("disabled");
+        download.removeAttribute("aria-disabled");
 
         status.textContent = "版本信息获取成功";
         status.className = "status";
 
     } catch (error) {
 
+        clearTimeout(timer);
+
         // 失败状态：保持灰色禁用
         document.getElementById("versionTip").textContent =
             "最新版本号：暂不可用";
 
-        status.textContent =
-            "连接失败：" + error.message;
+        // 状态提示语保持原逻辑，仅超时给更明确的文案
+        if (error.name === "AbortError") {
+            status.textContent = "连接失败：请求超时";
+        } else {
+            status.textContent = "连接失败：" + error.message;
+        }
         status.className = "status error";
 
         // 按钮维持灰色，文字改为暂不可用
         download.textContent = "暂不可用";
         download.removeAttribute("href");
-        // class里本来就带着 disabled，无需重复添加
+        download.setAttribute("aria-disabled", "true");
     }
 
 }
