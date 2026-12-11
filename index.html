@@ -9,6 +9,11 @@
 
 <title>星光呼唤官网</title>
 
+<!-- ===== favicon / 收藏夹图标 ===== -->
+<link rel="icon" type="image/png" href="/app_icon.png">
+<link rel="shortcut icon" type="image/png" href="/app_icon.png">
+<link rel="apple-touch-icon" href="/app_icon.png">
+
 <style>
 * {
     box-sizing: border-box;
@@ -248,9 +253,10 @@ h1 {
 
         <div class="brand">APP OFFICIAL WEBSITE</div>
 
+        <!-- 修改：logo 路径改为绝对路径 -->
         <img
             class="logo"
-            src="app_icon.png"
+            src="/app_icon.png"
             alt="星光呼唤图标"
             onerror="this.style.display='none'"
         >
@@ -282,7 +288,7 @@ h1 {
     <!-- 第二板块：下载应用 -->
     <section class="card download-card">
 
-        <!-- 【修改】去掉了 display:none，默认显示，并加上 disabled 类 -->
+        <!-- 去掉了 display:none，默认显示，并加上 disabled 类 -->
         <a
             id="download"
             class="download disabled"
