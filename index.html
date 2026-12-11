@@ -118,25 +118,25 @@ h1 {
     cursor: pointer;
 }
 
-/* 电脑端悬停变色 */
+/* 电脑端悬停变色（增加 :not(.disabled) 防止灰按钮悬停变色） */
 @media (hover: hover) {
-    .download:hover {
+    .download:not(.disabled):hover {
         background: #174da9;
     }
 }
 
 /* 手机/电脑按压变色及缩放 */
-.download:active {
+.download:not(.disabled):active {
     background: #174da9;
     transform: scale(0.98);
 }
 
-/* 没网时的灰色不可点击状态 */
+/* 不可用状态（正在连接/连接失败共用） */
 .download.disabled {
-    background: #9aa4b4 !important;
+    background: #9aa4b4 !important; 
     cursor: not-allowed;
-    transform: none !important;
-    pointer-events: none;
+    transform: none !important; 
+    pointer-events: none; 
 }
 
 .download-tip {
@@ -172,7 +172,11 @@ h1 {
     align-items: center;
     justify-content: center;
     font-size: 21px;
-    line-height: 1; /* 👈 修复垂直居中 */
+    line-height: 1; 
+}
+
+.feature:first-child .feature-icon {
+    transform: translateY(2px); 
 }
 
 .feature-info {
@@ -278,13 +282,13 @@ h1 {
     <!-- 第二板块：下载应用 -->
     <section class="card download-card">
 
+        <!-- 【修改】去掉了 display:none，默认显示，并加上 disabled 类 -->
         <a
             id="download"
-            class="download"
+            class="download disabled"
             href="#"
-            style="display:none"
         >
-            下载Android应用
+            正在连接...
         </a>
 
         <div class="download-tip" id="versionTip">
@@ -349,7 +353,6 @@ h1 {
         <div class="feature">
 
             <div class="feature-icon">◉</div>
-
             <div class="feature-info">
                 <div class="feature-name">控制中心快捷磁贴</div>
                 <div class="feature-desc">
@@ -407,20 +410,20 @@ async function loadVersion() {
             throw new Error("版本信息不完整");
         }
 
-        // 成功：显示版本号，按钮正常显示并解除禁用
+        // 成功状态：解除灰色禁用，变蓝可点击
         document.getElementById("versionTip").textContent =
             "最新版本号：" + data.versionName;
 
         download.href = data.apkUrl;
-        download.style.display = "block";
         download.textContent = "下载Android应用"; 
-        download.classList.remove("disabled");
+        download.classList.remove("disabled"); // 移除灰色状态
 
         status.textContent = "版本信息获取成功";
         status.className = "status";
 
     } catch (error) {
 
+        // 失败状态：保持灰色禁用
         document.getElementById("versionTip").textContent =
             "最新版本号：暂不可用";
 
@@ -428,11 +431,10 @@ async function loadVersion() {
             "连接失败：" + error.message;
         status.className = "status error";
 
-        // 失败：按钮显示出来，变灰，彻底不可点击，文字精简为“暂不可用”
-        download.style.display = "block";
+        // 按钮维持灰色，文字改为暂不可用
         download.textContent = "暂不可用";
         download.removeAttribute("href");
-        download.classList.add("disabled");
+        // class里本来就带着 disabled，无需重复添加
     }
 
 }
