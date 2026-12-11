@@ -127,6 +127,8 @@ h1 {
     display: block;
     margin-top: 22px;
     padding: 17px;
+    min-height: 58px;      /* 保证空白占位态与文字态高度一致 */
+    line-height: 24px;     /* 固定行高 */
     background: #2866d6;
     color: white;
     text-decoration: none;
@@ -150,12 +152,14 @@ h1 {
     transform: scale(0.98);
 }
 
-/* 不可用状态（正在连接/连接失败共用） */
+/* 不可用状态（正在连接/连接失败共用）：纯浅灰占位色块，无文字，尺寸与按钮一致 */
 .download.disabled {
-    background: #9aa4b4 !important;
+    background: #F7F7F7 !important;
+    color: transparent !important;
     cursor: not-allowed;
     transform: none !important;
     pointer-events: none;
+    user-select: none;
 }
 
 .download-tip {
@@ -259,6 +263,8 @@ h1 {
     .download {
         padding: 15px;
         font-size: 16px;
+        min-height: 54px;
+        line-height: 24px;
     }
 }
 </style>
@@ -308,15 +314,14 @@ h1 {
     <!-- 第二板块：下载应用 -->
     <section class="card download-card">
 
-        <!-- 彻底移除了 target="_blank"，并在 JS 中加入 download 属性确保直接下载 -->
+        <!-- 初始为浅灰占位色块，不显示文字；成功后 JS 写入文字并变蓝 -->
         <a
             id="download"
             class="download disabled"
             href="#"
             aria-disabled="true"
-        >
-            正在连接...
-        </a>
+            aria-label="下载暂不可用"
+        ></a>
 
         <div class="download-tip" id="versionTip">
             最新版本号：获取中...
@@ -447,16 +452,16 @@ async function loadVersion() {
             throw new Error("版本信息不完整");
         }
 
-        // 成功状态：解除灰色禁用，变蓝可点击
+        // 成功状态：解除禁用，变蓝可点击，显示文字
         document.getElementById("versionTip").textContent =
             "最新版本号：" + data.versionName;
 
         download.href = data.apkUrl;
-        // 加上 download 属性，强制浏览器识别为下载行为，避免个别浏览器跳转播放页面
-        download.setAttribute("download", ""); 
+        download.setAttribute("download", "");
         download.textContent = "下载 Android 应用";
         download.classList.remove("disabled");
         download.removeAttribute("aria-disabled");
+        download.removeAttribute("aria-label");
 
         status.textContent = "版本信息获取成功";
         status.className = "status";
@@ -465,11 +470,10 @@ async function loadVersion() {
 
         clearTimeout(timer);
 
-        // 失败状态：保持灰色禁用
+        // 失败状态：浅灰占位色块，不显示文字
         document.getElementById("versionTip").textContent =
             "最新版本号：暂不可用";
 
-        // 状态提示语保持原逻辑，仅超时给更明确的文案
         if (error.name === "AbortError") {
             status.textContent = "连接失败：请求超时";
         } else {
@@ -477,10 +481,11 @@ async function loadVersion() {
         }
         status.className = "status error";
 
-        // 按钮维持灰色，文字改为暂不可用
-        download.textContent = "暂不可用";
+        // 保持浅灰占位，清空文字
+        download.textContent = "";
         download.removeAttribute("href");
         download.setAttribute("aria-disabled", "true");
+        download.setAttribute("aria-label", "下载暂不可用");
     }
 
 }
