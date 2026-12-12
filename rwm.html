@@ -8,7 +8,7 @@
   * { box-sizing: border-box; }
   body {
     margin: 0; min-height: 100vh;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     background: #f0f2f5;
     font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
   }
@@ -76,56 +76,43 @@
     background: #f5f9ff; border: 1px solid #d6e6ff;
     font-size: 14px; line-height: 1.6; word-break: break-all;
     display: none;
-    /* 新增：限制最大高度并允许滚动 */
+    /* 防止内容过长 */
     max-height: 200px; 
     overflow-y: auto;
   }
-  /* 美化一下滚动条，可选 */
-  .result-box::-webkit-scrollbar {
-    width: 6px;
-  }
-  .result-box::-webkit-scrollbar-thumb {
-    background-color: #ccc;
-    border-radius: 3px;
-  }
-
+  .result-box::-webkit-scrollbar { width: 6px; }
+  .result-box::-webkit-scrollbar-thumb { background-color: #ccc; border-radius: 3px; }
   .result-box.error { background: #fff5f5; border-color: #ffd6d6; color: #c00; }
   .result-label { font-size: 12px; color: #888; margin-bottom: 6px; }
+
+  /* 挂在解析结果下方的按钮区域 */
+  .result-actions {
+    display: flex; gap: 8px; margin-top: 12px;
+  }
+  .result-actions button {
+    flex: 1; padding: 10px; border-radius: 8px; font-size: 14px;
+    cursor: pointer; transition: all .2s;
+  }
+  .result-actions #copyBtn {
+    border: 1px solid #4a90d9; background: #4a90d9; color: #fff;
+  }
+  .result-actions #copyBtn:hover {
+    background: #3a7bc0; border-color: #3a7bc0;
+  }
+  .result-actions #clearBtn {
+    border: 1px solid #ddd; background: #fff; color: #666;
+  }
+  .result-actions #clearBtn:hover {
+    background: #f5f5f5;
+  }
 
   .preview-img {
     max-width: 100%; max-height: 160px; border-radius: 8px;
     margin-top: 12px; display: none; margin-left: auto; margin-right: auto;
   }
-
-  /* ---------- 卡片外面的操作按钮区域 ---------- */
-  .outer-actions {
-    display: none; /* 默认隐藏，成功解析后才显示 */
-    gap: 12px; 
-    margin-top: 24px;
-    width: 400px; 
-    max-width: 92vw;
-  }
-  .outer-actions button {
-    flex: 1; padding: 12px; border-radius: 10px; font-size: 15px;
-    cursor: pointer; transition: all .2s;
-  }
-  .outer-actions #copyBtn {
-    border: 1px solid #4a90d9; background: #4a90d9; color: #fff;
-  }
-  .outer-actions #copyBtn:hover {
-    background: #3a7bc0; border-color: #3a7bc0;
-  }
-  .outer-actions #clearBtn {
-    border: 1px solid #ddd; background: #fff; color: #666;
-  }
-  .outer-actions #clearBtn:hover {
-    background: #f5f5f5;
-  }
 </style>
 </head>
 <body>
-
-<!-- 白色卡片 -->
 <div class="card">
   <h1 class="title">二维码工具</h1>
 
@@ -151,17 +138,18 @@
     </label>
     <img id="previewImg" class="preview-img">
     
+    <!-- 解析结果框 -->
     <div class="result-box" id="resultBox">
       <div class="result-label">解析结果</div>
       <div id="resultText"></div>
     </div>
-  </div>
-</div>
 
-<!-- 独立在卡片外面的操作按钮 -->
-<div class="outer-actions" id="outerActions">
-  <button id="copyBtn">复制内容</button>
-  <button id="clearBtn">清除</button>
+    <!-- 始终在结果框下方的按钮（通过 JS 控制显示隐藏） -->
+    <div class="result-actions" id="resultActions" style="display: none;">
+      <button id="copyBtn">复制内容</button>
+      <button id="clearBtn">清除</button>
+    </div>
+  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
@@ -175,10 +163,6 @@ document.querySelectorAll('.tab').forEach(tab => {
     tab.classList.add('active');
     const targetPanel = document.getElementById('panel-' + tab.dataset.tab);
     if (targetPanel) targetPanel.removeAttribute('hidden');
-    
-    if(tab.dataset.tab === 'gen') {
-       document.getElementById('outerActions').style.display = 'none';
-    }
   });
 });
 
@@ -246,7 +230,7 @@ const fileInput = document.getElementById('fileInput');
 const previewImg = document.getElementById('previewImg');
 const resultBox = document.getElementById('resultBox');
 const resultText = document.getElementById('resultText');
-const outerActions = document.getElementById('outerActions');
+const resultActions = document.getElementById('resultActions');
 const copyBtn = document.getElementById('copyBtn');
 const clearBtn = document.getElementById('clearBtn');
 
@@ -254,10 +238,13 @@ fileInput.addEventListener('change', (e) => {
   const file = e.target.files[0];
   if (!file) return;
 
+  // 重置状态
   resultBox.style.display = 'none';
+  resultActions.style.display = 'none'; // 新图上传时，隐藏所有按钮
   previewImg.style.display = 'none';
-  outerActions.style.display = 'none';
   copyBtn.textContent = '复制内容';
+  copyBtn.style.background = '#4a90d9';
+  copyBtn.style.borderColor = '#4a90d9';
 
   const reader = new FileReader();
   reader.onload = (ev) => {
@@ -278,14 +265,19 @@ fileInput.addEventListener('change', (e) => {
       });
 
       resultBox.style.display = 'block';
+      
       if (code) {
+        // 解析成功：显示复制和清除按钮
         resultBox.classList.remove('error');
         resultText.textContent = code.data;
-        outerActions.style.display = 'flex';
+        resultActions.style.display = 'flex'; 
+        copyBtn.style.display = 'block';
       } else {
+        // 解析失败：只显示清除按钮
         resultBox.classList.add('error');
         resultText.textContent = '未能识别到二维码，请尝试清晰完整的图片。';
-        outerActions.style.display = 'none';
+        resultActions.style.display = 'flex'; 
+        copyBtn.style.display = 'none'; // 隐藏复制按钮
       }
 
       fileInput.value = '';
@@ -317,9 +309,9 @@ copyBtn.addEventListener('click', () => {
 
 clearBtn.addEventListener('click', () => {
   resultBox.style.display = 'none'; 
+  resultActions.style.display = 'none'; // 清除时隐藏按钮区域
   previewImg.style.display = 'none';
   resultText.textContent = '';
-  outerActions.style.display = 'none';
   fileInput.value = '';
   copyBtn.textContent = '复制内容';
   copyBtn.style.background = '#4a90d9';
