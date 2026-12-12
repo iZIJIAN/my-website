@@ -42,14 +42,12 @@
   }
   textarea:focus { border-color: #4a90d9; }
   
-  /* padding 留白，背景纯白，隐藏溢出 */
   .qr-box {
     margin: 0 auto 16px; width: 240px; height: 240px;
     display: flex; align-items: center; justify-content: center;
     background: #ffffff; border-radius: 12px; border: 1px dashed #ddd;
     overflow: hidden; padding: 20px; 
   }
-  /* 限制生成的画布尺寸，自适应容器 */
   .qr-box canvas {
     max-width: 100%; max-height: 100%; width: auto !important; height: auto !important;
   }
@@ -135,10 +133,10 @@
       <div class="result-label">解析结果</div>
       <div id="resultText"></div>
       
-      <!-- 按钮区域 -->
-      <div class="result-actions" id="resultActions" style="display: none;">
-        <button id="copyBtn">复制内容</button>
-        <button id="clearBtn" class="clear-btn">清除</button>
+      <!-- 按钮区域：外层始终显示，内部按钮按需控制 -->
+      <div class="result-actions" id="resultActions" style="display: flex;">
+        <button id="copyBtn" style="display: none;">复制内容</button>
+        <button id="clearBtn" class="clear-btn" style="width: 100%;">清除</button>
       </div>
     </div>
   </div>
@@ -175,7 +173,6 @@ function renderQR() {
     return;
   }
   
-  // 生成二维码（调小基础尺寸，配合外层 padding 显示白边）
   qrInstance = new QRCode(qrBox, {
     text: text,
     width: 200, 
@@ -192,27 +189,24 @@ genInput.addEventListener('input', () => {
   genTimer = setTimeout(renderQR, 250);
 });
 
-// 保存时留白
 saveBtn.addEventListener('click', () => {
   if (!qrInstance) return;
   const canvas = qrBox.querySelector('canvas');
   if (!canvas) return;
   
-  const size = 1024;      // 下载图片的总尺寸
-  const padding = 30;    // 四周白边宽度 (30px)
-  const qrSize = size - padding * 2; // 二维码实际绘制区域
+  const size = 1024;
+  const padding = 30;
+  const qrSize = size - padding * 2;
 
   const out = document.createElement('canvas');
   out.width = size;
   out.height = size;
   const ctx = out.getContext('2d');
   
-  // 1. 铺白底
   ctx.imageSmoothingEnabled = false;
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, size, size);
   
-  // 2. 将原二维码居中在白底中心
   ctx.drawImage(canvas, padding, padding, qrSize, qrSize);
   
   const link = document.createElement('a');
@@ -226,7 +220,6 @@ const fileInput = document.getElementById('fileInput');
 const previewImg = document.getElementById('previewImg');
 const resultBox = document.getElementById('resultBox');
 const resultText = document.getElementById('resultText');
-const resultActions = document.getElementById('resultActions');
 const copyBtn = document.getElementById('copyBtn');
 const clearBtn = document.getElementById('clearBtn');
 
@@ -236,9 +229,11 @@ fileInput.addEventListener('change', (e) => {
 
   // 先重置状态
   resultBox.style.display = 'none';
-  resultActions.style.display = 'none';
+  copyBtn.style.display = 'none';
   previewImg.style.display = 'none';
   copyBtn.textContent = '复制内容';
+  copyBtn.style.color = '#4a90d9';
+  copyBtn.style.borderColor = '#4a90d9';
 
   const reader = new FileReader();
   reader.onload = (ev) => {
@@ -262,11 +257,11 @@ fileInput.addEventListener('change', (e) => {
       if (code) {
         resultBox.classList.remove('error');
         resultText.textContent = code.data;
-        resultActions.style.display = 'flex';
+        copyBtn.style.display = 'block'; // 解析成功时显示复制按钮
       } else {
         resultBox.classList.add('error');
         resultText.textContent = '未能识别到二维码，请尝试清晰完整的图片。';
-        resultActions.style.display = 'none';
+        copyBtn.style.display = 'none'; // 解析失败时隐藏复制按钮
       }
 
       fileInput.value = '';
@@ -297,10 +292,10 @@ copyBtn.addEventListener('click', () => {
 });
 
 clearBtn.addEventListener('click', () => {
-  resultBox.style.display = 'none';
+  resultBox.style.display = 'none'; // 隐藏整个解析框
   previewImg.style.display = 'none';
   resultText.textContent = '';
-  resultActions.style.display = 'none';
+  copyBtn.style.display = 'none'; // 重新隐藏复制按钮
   fileInput.value = '';
   copyBtn.textContent = '复制内容';
   copyBtn.style.color = '#4a90d9';
