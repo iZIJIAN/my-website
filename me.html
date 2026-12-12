@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>鉴行鉴远 · 个人博客</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', sans-serif;
+            background-color: #f7f9fc;
+            color: #1e2b3a;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .blog-header {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .profile-card {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 1.8rem 2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.03);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            transition: transform 0.2s ease, box-shadow 0.3s;
+        }
+
+        .profile-card:hover {
+            box-shadow: 0 20px 30px -10px rgba(0, 20, 30, 0.08);
+        }
+
+        .avatar {
+            width: 90px;
+            height: 90px;
+            background: #d9e2ec;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            font-size: 3.5rem;
+            box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.05);
+        }
+
+        .profile-card h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+            color: #1e2b3a;
+        }
+
+        .profile-card .tagline {
+            font-size: 1rem;
+            color: #4a5c6c;
+            max-width: 550px;
+            margin: 0.5rem 0 0.8rem;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.6rem;
+            margin-top: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: #47647c;
+            font-size: 1.4rem;
+            transition: color 0.2s, transform 0.2s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: #1e2b3a;
+            transform: translateY(-2px);
+        }
+
+        .nav-bar {
+            background: #ffffff;
+            padding: 0.9rem 1.8rem;
+            border-radius: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.8rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            border: 1px solid #eaeef2;
+        }
+
+        .nav-bar a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #3a4b5c;
+            font-size: 1rem;
+            padding: 0.3rem 0.2rem;
+            transition: color 0.2s, border-bottom 0.2s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-bar a:hover,
+        .nav-bar a.active {
+            color: #1e2b3a;
+            border-bottom-color: #9bb7d4;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .posts-section {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .post-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1.8rem 2rem;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.02);
+            border: 1px solid #edf2f7;
+            transition: transform 0.2s ease, box-shadow 0.25s, border-color 0.2s;
+        }
+
+        .post-card:hover {
+            box-shadow: 0 16px 28px -8px rgba(0, 0, 0, 0.06);
+            border-color: #d9e2ec;
+            transform: translateY(-2px);
+        }
+
+        .post-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: #5a6e7e;
+            margin-bottom: 0.8rem;
+        }
+
+        .post-meta i {
+            margin-right: 0.3rem;
+            width: 1rem;
+            color: #7596b3;
+        }
+
+        .post-category {
+            background: #eef3f8;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.75rem;
+            color: #2e4b65;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .post-card h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            margin: 0.5rem 0 0.75rem;
+            color: #16222e;
+        }
+
+        .post-card h2 a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .post-card h2 a:hover {
+            color: #2e5a7a;
+        }
+
+        .post-excerpt {
+            color: #3b4e5e;
+            margin-bottom: 1.3rem;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            font-weight: 500;
+            color: #355c7d;
+            font-size: 0.95rem;
+            transition: gap 0.2s;
+        }
+
+        .read-more i {
+            font-size: 0.8rem;
+            transition: transform 0.2s;
+        }
+
+        .read-more:hover {
+            gap: 0.8rem;
+            color: #1c3a50;
+        }
+
+        .read-more:hover i {
+            transform: translateX(3px);
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .sidebar-widget {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1.8rem 1.6rem;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.02);
+            border: 1px solid #edf2f7;
+            transition: box-shadow 0.2s;
+        }
+
+        .sidebar-widget:hover {
+            box-shadow: 0 14px 24px -8px rgba(0, 0, 0, 0.06);
+        }
+
+        .widget-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: -0.2px;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: #1e2b3a;
+        }
+
+        .widget-title i {
+            color: #6b8ba3;
+            font-size: 1.1rem;
+        }
+
+        .about-text {
+            font-size: 0.95rem;
+            color: #415a6b;
+            margin-bottom: 1.2rem;
+            line-height: 1.7;
+        }
+
+        .about-signature {
+            font-style: italic;
+            font-weight: 400;
+            color: #5b7488;
+            border-left: 3px solid #b8cedf;
+            padding-left: 1rem;
+            margin-top: 1rem;
+        }
+
+        .recent-posts-list {
+            list-style: none;
+        }
+
+        .recent-posts-list li {
+            margin-bottom: 1rem;
+            border-bottom: 1px dashed #e2e9f0;
+            padding-bottom: 0.9rem;
+        }
+
+        .recent-posts-list li:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .recent-posts-list a {
+            text-decoration: none;
+            color: #2b4458;
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: block;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .recent-posts-list a:hover {
+            color: #1e2b3a;
+            transform: translateX(3px);
+        }
+
+        .recent-date {
+            display: block;
+            font-size: 0.75rem;
+            color: #7d939f;
+            margin-top: 0.25rem;
+            font-weight: 400;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1.4rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .social-icons a {
+            color: #4b6b84;
+            font-size: 1.5rem;
+            transition: color 0.2s, transform 0.2s;
+        }
+
+        .social-icons a:hover {
+            color: #1e3b4f;
+            transform: scale(1.1);
+        }
+
+        .blog-footer {
+            margin-top: 3.5rem;
+            padding: 2rem 1rem 1rem;
+            text-align: center;
+            color: #6b8394;
+            font-size: 0.85rem;
+            border-top: 1px solid #dce5ec;
+        }
+
+        .blog-footer i {
+            color: #89a3b9;
+        }
+
+        @media (max-width: 850px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .profile-card {
+                padding: 1.5rem 1rem;
+            }
+
+            .profile-card h1 {
+                font-size: 1.8rem;
+            }
+
+            .nav-bar {
+                gap: 1.2rem;
+                padding: 0.8rem 1rem;
+            }
+
+            .post-card {
+                padding: 1.5rem 1.3rem;
+            }
+
+            .post-card h2 {
+                font-size: 1.5rem;
+            }
+
+            .sidebar {
+                grid-template-columns: 1fr;
+            }
+
+            .avatar {
+                width: 70px;
+                height: 70px;
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .profile-card h1 {
+                font-size: 1.6rem;
+            }
+
+            .post-card h2 {
+                font-size: 1.3rem;
+            }
+
+            .nav-bar {
+                gap: 0.8rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        ::selection {
+            background: #cbdae9;
+            color: #12222e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="blog-header">
+            <div class="profile-card">
+                <div class="avatar">
+                    <i class="fas fa-compass"></i>
+                </div>
+                <h1>鉴行鉴远</h1>
+                <p class="tagline">
+                    以鉴为镜，行而致远。<br>
+                    记录技术、思考与沿途的风景。
+                </p>
+                <div class="social-links">
+                    <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" title="RSS"><i class="fas fa-rss"></i></a>
+                </div>
+            </div>
+            <nav class="nav-bar">
+                <a href="#" class="active">首页</a>
+                <a href="#">文章</a>
+                <a href="#">关于</a>
+                <a href="#">项目</a>
+                <a href="#">联系</a>
+            </nav>
+        </header>
+
+        <div class="main-grid">
+            <section class="posts-section">
+                <article class="post-card">
+                    <div class="post-meta">
+                        <span><i class="far fa-calendar-alt"></i> 2025-02-18</span>
+                        <span class="post-category">思考</span>
+                    </div>
+                    <h2><a href="#">在数字时代保持专注的五个小习惯</a></h2>
+                    <p class="post-excerpt">
+                        信息过载常常让人分心，我尝试用这五个简单的方法找回深度工作的状态——从清晨的写作到数字安息日，它们帮助我重新掌控注意力。
+                    </p>
+                    <a href="#" class="read-more">阅读全文 <i class="fas fa-arrow-right"></i></a>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-meta">
+                        <span><i class="far fa-calendar-alt"></i> 2025-02-05</span>
+                        <span class="post-category">技术</span>
+                    </div>
+                    <h2><a href="#">从零搭建一个静态博客：工具与心路</a></h2>
+                    <p class="post-excerpt">
+                        使用Hugo和Netlify部署个人博客的全过程记录，包含主题定制、域名设置，以及为什么我最终放弃了动态CMS。
+                    </p>
+                    <a href="#" class="read-more">阅读全文 <i class="fas fa-arrow-right"></i></a>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-meta">
+                        <span><i class="far fa-calendar-alt"></i> 2025-01-20</span>
+                        <span class="post-category">生活</span>
+                    </div>
+                    <h2><a href="#">冬日读书笔记：在小说里漫游</a></h2>
+                    <p class="post-excerpt">
+                        分享最近读的三本小说：《长日将尽》《百年孤独》和《克拉拉与太阳》。每一本都带来了不同的触动，关于记忆、时间和人性。
+                    </p>
+                    <a href="#" class="read-more">阅读全文 <i class="fas fa-arrow-right"></i></a>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-meta">
+                        <span><i class="far fa-calendar-alt"></i> 2025-01-08</span>
+                        <span class="post-category">设计</span>
+                    </div>
+                    <h2><a href="#">极简主义博客设计：从排版开始</a></h2>
+                    <p class="post-excerpt">
+                        如何通过留白、字体层级和克制的色彩让博客更易读。分享我重新设计站点的思路以及一些实用的CSS技巧。
+                    </p>
+                    <a href="#" class="read-more">阅读全文 <i class="fas fa-arrow-right"></i></a>
+                </article>
+            </section>
+
+            <aside class="sidebar">
+                <div class="sidebar-widget">
+                    <div class="widget-title">
+                        <i class="fas fa-user-circle"></i> 关于我
+                    </div>
+                    <p class="about-text">
+                        你好，我是鉴行鉴远。以鉴为镜，行而致远。白天写代码，夜晚写文字，喜欢咖啡、旧书和长距离散步。这个博客是我的数字花园。
+                    </p>
+                    <div class="about-signature">—— 以鉴为镜，行而致远。</div>
+                </div>
+
+                <div class="sidebar-widget">
+                    <div class="widget-title">
+                        <i class="fas fa-newspaper"></i> 近期文章
+                    </div>
+                    <ul class="recent-posts-list">
+                        <li>
+                            <a href="#">在数字时代保持专注的五个小习惯</a>
+                            <span class="recent-date">2025-02-18</span>
+                        </li>
+                        <li>
+                            <a href="#">从零搭建一个静态博客：工具与心路</a>
+                            <span class="recent-date">2025-02-05</span>
+                        </li>
+                        <li>
+                            <a href="#">冬日读书笔记：在小说里漫游</a>
+                            <span class="recent-date">2025-01-20</span>
+                        </li>
+                        <li>
+                            <a href="#">极简主义博客设计：从排版开始</a>
+                            <span class="recent-date">2025-01-08</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-widget">
+                    <div class="widget-title">
+                        <i class="fas fa-share-alt"></i> 保持联系
+                    </div>
+                    <div class="social-icons">
+                        <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" title="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="blog-footer">
+            <p>
+                <i class="far fa-copyright"></i> 2025 鉴行鉴远 · 个人博客 · 由 <i class="fas fa-heart" style="color: #c07a7a;"></i> 和静态页面驱动
+            </p>
+        </footer>
+    </div>
+</body>
+</html>
