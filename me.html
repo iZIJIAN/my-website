@@ -4,7 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
     <title>鉴行鉴远 · 个人博客</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Font Awesome 6 免费版 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         * {
             margin: 0;
@@ -82,17 +83,21 @@
 
         .social-links {
             display: flex;
-            gap: 1.6rem;
+            gap: 1.8rem;
             margin-top: 0.5rem;
             justify-content: center;
             flex-wrap: wrap;
+            align-items: center;
         }
 
         .social-links a {
             color: #47647c;
-            font-size: 1.4rem;
+            font-size: 1.5rem;
             transition: color 0.2s, transform 0.2s;
             text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .social-links a:hover {
@@ -323,15 +328,20 @@
 
         .social-icons {
             display: flex;
-            gap: 1.4rem;
+            gap: 1.6rem;
             justify-content: center;
             flex-wrap: wrap;
+            align-items: center;
         }
 
         .social-icons a {
             color: #4b6b84;
             font-size: 1.5rem;
             transition: color 0.2s, transform 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .social-icons a:hover {
@@ -427,7 +437,7 @@
         <header class="blog-header">
             <div class="profile-card">
                 <div class="avatar">
-                    <i class="fas fa-compass"></i>
+                    <i class="fas fa-user"></i>
                 </div>
                 <h1>鉴行鉴远</h1>
                 <p class="tagline">
@@ -435,10 +445,10 @@
                     记录技术、思考与沿途的风景。
                 </p>
                 <div class="social-links">
-                    <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
-                    <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
-                    <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#" title="RSS"><i class="fas fa-rss"></i></a>
+                    <a href="#" title="微信" aria-label="微信"><i class="fab fa-weixin"></i></a>
+                    <a href="#" title="微博" aria-label="微博"><i class="fab fa-weibo"></i></a>
+                    <a href="#" title="邮箱" aria-label="邮箱"><i class="fas fa-envelope"></i></a>
+                    <a href="#" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
                 </div>
             </div>
             <nav class="nav-bar">
@@ -454,7 +464,7 @@
             <section class="posts-section">
                 <article class="post-card">
                     <div class="post-meta">
-                        <span><i class="far fa-calendar-alt"></i> 2025-02-18</span>
+                        <span><i class="far fa-calendar-alt"></i> 2026-02-18</span>
                         <span class="post-category">思考</span>
                     </div>
                     <h2><a href="#">在数字时代保持专注的五个小习惯</a></h2>
@@ -466,7 +476,7 @@
 
                 <article class="post-card">
                     <div class="post-meta">
-                        <span><i class="far fa-calendar-alt"></i> 2025-02-05</span>
+                        <span><i class="far fa-calendar-alt"></i> 2026-02-05</span>
                         <span class="post-category">技术</span>
                     </div>
                     <h2><a href="#">从零搭建一个静态博客：工具与心路</a></h2>
@@ -478,7 +488,7 @@
 
                 <article class="post-card">
                     <div class="post-meta">
-                        <span><i class="far fa-calendar-alt"></i> 2025-01-20</span>
+                        <span><i class="far fa-calendar-alt"></i> 2026-01-20</span>
                         <span class="post-category">生活</span>
                     </div>
                     <h2><a href="#">冬日读书笔记：在小说里漫游</a></h2>
@@ -490,7 +500,7 @@
 
                 <article class="post-card">
                     <div class="post-meta">
-                        <span><i class="far fa-calendar-alt"></i> 2025-01-08</span>
+                        <span><i class="far fa-calendar-alt"></i> 2026-01-08</span>
                         <span class="post-category">设计</span>
                     </div>
                     <h2><a href="#">极简主义博客设计：从排版开始</a></h2>
@@ -519,19 +529,19 @@
                     <ul class="recent-posts-list">
                         <li>
                             <a href="#">在数字时代保持专注的五个小习惯</a>
-                            <span class="recent-date">2025-02-18</span>
+                            <span class="recent-date">2026-02-18</span>
                         </li>
                         <li>
                             <a href="#">从零搭建一个静态博客：工具与心路</a>
-                            <span class="recent-date">2025-02-05</span>
+                            <span class="recent-date">2026-02-05</span>
                         </li>
                         <li>
                             <a href="#">冬日读书笔记：在小说里漫游</a>
-                            <span class="recent-date">2025-01-20</span>
+                            <span class="recent-date">2026-01-20</span>
                         </li>
                         <li>
                             <a href="#">极简主义博客设计：从排版开始</a>
-                            <span class="recent-date">2025-01-08</span>
+                            <span class="recent-date">2026-01-08</span>
                         </li>
                     </ul>
                 </div>
@@ -541,10 +551,10 @@
                         <i class="fas fa-share-alt"></i> 保持联系
                     </div>
                     <div class="social-icons">
-                        <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
-                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" title="Email"><i class="fas fa-envelope"></i></a>
+                        <a href="#" title="微信" aria-label="微信"><i class="fab fa-weixin"></i></a>
+                        <a href="#" title="微博" aria-label="微博"><i class="fab fa-weibo"></i></a>
+                        <a href="#" title="邮箱" aria-label="邮箱"><i class="fas fa-envelope"></i></a>
+                        <a href="#" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
                     </div>
                 </div>
             </aside>
@@ -552,9 +562,13 @@
 
         <footer class="blog-footer">
             <p>
-                <i class="far fa-copyright"></i> 2025 鉴行鉴远 · 个人博客 · 由 <i class="fas fa-heart" style="color: #c07a7a;"></i> 和静态页面驱动
+                <i class="far fa-copyright"></i> <span id="copyright-year"></span> 鉴行鉴远 · 个人博客 · 由 <i class="fas fa-heart" style="color: #c07a7a;"></i> 驱动
             </p>
         </footer>
     </div>
+
+    <script>
+        document.getElementById('copyright-year').textContent = new Date().getFullYear();
+    </script>
 </body>
 </html>
