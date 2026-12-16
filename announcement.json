@@ -1,7 +1,8 @@
 {
-  "enable": false,
+  "enable": true,
   "version": 1,
   "title": "公告",
   "content": "每一天都要快乐。",
   "buttonText": "已阅"
+  "备注": "enable=true时打开App弹公告，false则不弹
 }
