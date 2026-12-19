@@ -1,8 +1,8 @@
 {
   "enable": true,
-  "version": 2,
-  "title": "欢迎体验测试版",
-  "content": "如有Bug，请向作者反馈，感谢体验。",
-  "buttonText": "知道了",
+  "version": 3,
+  "title": "公告",
+  "content": "见字如面，希望有人懂你的低头不语，小 心翼翼守护你的孩子气。",
+  "buttonText": "已阅",
   "备注": "enable=true时打开App弹公告，false则不弹"
 }
