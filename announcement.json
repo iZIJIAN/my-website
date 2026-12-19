@@ -2,7 +2,7 @@
   "enable": true,
   "version": 3,
   "title": "公告",
-  "content": "见字如面，希望有人懂你的低头不语，小 心翼翼守护你的孩子气。",
+  "content": "见字如面，希望有人懂你的低头不语，小心翼翼守护你的孩子气。",
   "buttonText": "已阅",
   "备注": "enable=true时打开App弹公告，false则不弹"
 }
