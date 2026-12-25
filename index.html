@@ -127,8 +127,8 @@ h1 {
     display: block;
     margin-top: 22px;
     padding: 17px;
-    min-height: 58px;      /* 保证空白占位态与文字态高度一致 */
-    line-height: 24px;     /* 固定行高 */
+    min-height: 58px;
+    line-height: 24px;
     background: #2866d6;
     color: white;
     text-decoration: none;
@@ -139,20 +139,17 @@ h1 {
     cursor: pointer;
 }
 
-/* 电脑端悬停变色（增加 :not(.disabled) 防止灰按钮悬停变色） */
 @media (hover: hover) {
     .download:not(.disabled):hover {
         background: #174da9;
     }
 }
 
-/* 手机/电脑按压变色及缩放 */
 .download:not(.disabled):active {
     background: #174da9;
     transform: scale(0.98);
 }
 
-/* 不可用状态（正在连接/连接失败共用）：纯浅灰占位色块，无文字，尺寸与按钮一致 */
 .download.disabled {
     background: #F7F7F7 !important;
     color: transparent !important;
@@ -323,8 +320,15 @@ h1 {
             aria-label="下载暂不可用"
         ></a>
 
-        <div class="download-tip" id="versionTip">
-            最新版本号：获取中...
+        <!-- [修改] 版本号右侧增加更新日志，点击跳转 -->
+        <div class="download-tip" id="versionTip" style="display:flex;align-items:center;justify-content:center;gap:36px;">
+            <span id="versionText">最新版本号：获取中...</span>
+            <a
+                href="https://docs.qq.com/doc/DR0tDS1dmeGxaZXhH"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="color:inherit;text-decoration:none;"
+            >更新日志</a>
         </div>
 
         <div id="status" class="status">
@@ -453,7 +457,7 @@ async function loadVersion() {
         }
 
         // 成功状态：解除禁用，变蓝可点击，显示文字
-        document.getElementById("versionTip").textContent =
+        document.getElementById("versionText").textContent =
             "最新版本号：" + data.versionName;
 
         download.href = data.apkUrl;
@@ -471,7 +475,7 @@ async function loadVersion() {
         clearTimeout(timer);
 
         // 失败状态：浅灰占位色块，不显示文字
-        document.getElementById("versionTip").textContent =
+        document.getElementById("versionText").textContent =
             "最新版本号：暂不可用";
 
         if (error.name === "AbortError") {
