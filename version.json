@@ -1,6 +1,6 @@
 {
   "appName": "星光呼唤",
-  "versionCode": 261226,
+  "versionCode": 261227,
   "versionName": "2.1.7",
   "updateTitle": "发现新版本",
   "updateContent": "1.新增闪烁频率设置\n2.新增闪烁期间摇一摇快速关闭\n3.新增长按桌面图标快速设置\n4.新增控制中心快捷开关\n5.新增通知闪烁\n6.适配Android15\/16\/17\n7.优化应用内更新逻辑",
