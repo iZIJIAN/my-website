@@ -8,7 +8,7 @@
   "apkUrl": "apk\/app-release.apk",
   "fileSize": 0,
   "sha256": "",
-  "autoUpdate": true,
+  "autoUpdate": false,
   "popupIntervalHours": 1,
   "备注": "autoUpdate=true时打开App自动弹更新，false则不自动弹；popupIntervalHours是几小时弹一次，0或不写则不自动弹"
 }
