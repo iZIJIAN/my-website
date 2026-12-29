@@ -3,7 +3,7 @@
   "versionCode": 261229,
   "versionName": "2.1.7",
   "updateTitle": "新版本来啦",
-  "updateContent": "1.做出了一些优化",
+  "updateContent": "1.修复滑动按钮不回弹的问题\n2.修复了更新弹窗有概率叠加的问题",
   "forceUpdate": false,
   "apkUrl": "apk\/app-release.apk",
   "fileSize": 0,
