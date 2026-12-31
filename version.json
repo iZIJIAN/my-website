@@ -5,7 +5,7 @@
   "updateTitle": "新版本来啦",
   "updateContent": "1.修复滑动按钮不回弹的问题\n2.修复滑动手势冲突的问题\n3.修复更新弹窗有概率叠加的问题\n4.修复点击按钮显示阴影的效果",
   "forceUpdate": false,
-  "apkUrl": "apk\/app-release.apk",
+  "apkUrl": "https:\/\/gh-proxy.org\/https:\/\/github.com\/iZIJIAN\/my-website\/raw\/main\/apk\/app-release.apk",
   "fileSize": 0,
   "sha256": "",
   "autoUpdate": true,
