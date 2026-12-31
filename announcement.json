@@ -1,8 +1,8 @@
 {
-  "enable": false,
-  "version": 1,
-  "title": "公告",
-  "content": "第一行\n第二行",
+  "enable": true,
+  "version": 3,
+  "title": "新年贺词",
+  "content": "2027启新程\n愿你心怀暖阳，所遇皆美好。",
   "buttonText": "已阅",
   "备注": "enable=true时打开App弹公告，false则不弹"
 }
