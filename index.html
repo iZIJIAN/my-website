@@ -418,9 +418,10 @@ h1 {
 
 <script>
 
-// 自动显示年份
+// 自动显示版权年份
+const currentYear = new Date().getFullYear();
 document.getElementById("year").textContent =
-    new Date().getFullYear();
+    currentYear > 2024 ? `2024-${currentYear}` : "2024";
 
 
 // 读取版本信息
