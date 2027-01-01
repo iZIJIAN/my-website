@@ -1,6 +1,6 @@
 {
   "appName": "星光呼唤",
-  "versionCode": 261231,
+  "versionCode": 261230,
   "versionName": "2.1.7",
   "updateTitle": "新版本来啦",
   "updateContent": "1.修复滑动按钮不回弹的问题\n2.修复滑动手势冲突的问题\n3.修复更新弹窗有概率叠加的问题\n4.修复点击按钮显示阴影的效果",
